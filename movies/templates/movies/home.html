@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Movie Home</title>
+
+    <style>
+
+        body{
+            background: #111;
+            color: white;
+            font-family: Arial;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1{
+            text-align: center;
+        }
+
+        .movie-container{
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .movie-card{
+            background: #222;
+            padding: 20px;
+            width: 250px;
+            border-radius: 10px;
+        }
+
+        .movie-card a{
+            color: cyan;
+            text-decoration: none;
+            font-size: 22px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <h1>Movie Collection</h1>
+
+    <div class="movie-container">
+
+        {% for movie in movies %}
+
+        <div class="movie-card">
+
+            <h2>
+
+                <a href="{% url 'movie_detail' movie.pk %}">
+                    {{ movie.name }}
+                </a>
+
+            </h2>
+
+            <p>{{ movie.description|truncatewords:20 }}</p>
+
+        </div>
+
+        {% empty %}
+
+        <p>No movies available.</p>
+
+        {% endfor %}
+
+    </div>
+
+</body>
+</html>

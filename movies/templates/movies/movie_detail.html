@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ movie.title }}</title>
+
+    <style>
+
+        body{
+            background:black;
+            color:white;
+            text-align:center;
+            font-family:Arial;
+        }
+
+        iframe{
+            margin-top:20px;
+            border-radius:10px;
+        }
+
+        a{
+            color:aqua;
+            text-decoration:none;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <h1>{{ movie.title }}</h1>
+
+    <p>{{ movie.description }}</p>
+
+    <iframe
+        width="800"
+        height="450"
+        src="https://www.youtube-nocookie.com/embed/abc123XYZ"
+        title="YouTube video player"
+        frameborder="0"
+        allowfullscreen>
+    </iframe>
+
+    <br><br>
+
+     <a href="{% url 'movie_detail' movie.pk %}">
+    Back to Movie
+</a>
+</body>
+</html>
