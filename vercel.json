@@ -1,13 +1,13 @@
 {
     "builds": [{
-        "src": "youtubetrailerembedding/wsgi.py",
+        "src": "movie/wsgi.py",
         "use": "@vercel/python",
         "config": { "maxLambdaSize": "15mb", "runtime": "python3.9" }
     }],
     "routes": [
         {
             "src": "/(.*)",
-            "dest": "youtubetrailerembedding/wsgi.py"
+            "dest": "movie/wsgi.py"
         }
     ]
 }
